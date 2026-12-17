@@ -212,17 +212,17 @@ const GH='https://github.com/AighegbeseEseohen';
 const P=[['Rheodemy','Rheo/demy','Co-founder · Hackathon · Full-stack · Interledger Protocol','#2d5bff','#fff','A full-stack learning platform where students pay as they progress through a course, using the Interledger Protocol. It started as my idea, and I co-founded it and brought it to life with a team, working on the backend.','HBF','https://www.rheodemy.com/','Most Innovative Project award'],
 ['SHOWUP','Show/up','Full-stack web app · React, TypeScript, Node.js, MongoDB','#6b3f22','#fff','A companion that helps people turn everyday experiences into content and keep showing up online.','F',GH+'/showup','In progress'],
 ['FreshFold','Fresh/fold','Backend · Laundry service management','#8fd0ff','#0a1f5c','A laundry pickup and delivery service backend: customer accounts, orders, status tracking and notifications.','B','','Completed'],
-['Gather','Gath/er','Full-stack · React, TypeScript, FastAPI, MySQL','#1e8a6a','#fff','An event marketplace in the spirit of Eventbrite: find events near you by picking a category. Listings are gathered by an AI web search with Google Gemini, run on a schedule and cached, with prices shown up front.','F','','In progress'],
+['Gather','Gather','Full-stack · React, TypeScript, FastAPI, MySQL','#1e8a6a','#fff','An event marketplace in the spirit of Eventbrite: find events near you by picking a category. Listings are gathered by an AI web search with Google Gemini, run on a schedule and cached, with prices shown up front.','F','','In progress'],
 ['HSL Hub','HSL/hub','Frontend contribution · Login & signup','#2f8f4e','#fff','I built the login and signup screens for HSL Hub during the HSL sprint.','F',GH+'/HSL','']];
 const N=String(P.length).padStart(2,'0');
 const url=p=>p[7]||'';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const grid=$('#grid');
-P.forEach((p,i)=>{const [a,b]=p[1].split('/'),n=String(i+1).padStart(2,'0');
+P.forEach((p,i)=>{const [a,b='']=p[1].split('/'),n=String(i+1).padStart(2,'0');
  const c=document.createElement('article');c.className='card rv'+(p[7]?'':' nolink');c.dataset.g=p[6];c.style.transitionDelay=(i%3)*110+'ms';
  const gh=p[7].includes('github.com'),where=gh?'Open on GitHub ↗':'Visit site ↗';
  const link=p[7]?`<a class="stretch" href="${p[7]}" target="_blank" rel="noopener" aria-label="${gh?'Open '+esc(p[0])+' on GitHub':'Visit the '+esc(p[0])+' website'}"></a>`:'';
- c.innerHTML=`<div class="cw"><div class="cover p${i%4}" style="background-color:${p[3]};color:${p[4]}"><span class="no">${n} / ${N}${p[8]?` · ${esc(p[8])}`:''}</span><h3 class="big">${esc(a)}<i>${esc(b)}</i></h3></div>${link}<button class="ring" type="button" aria-label="Ring me: ${esc(p[0])}">Ring me</button></div><h4>${esc(p[0])}</h4><p class="cat">${esc(p[2])}</p><p class="ds">${esc(p[5])}</p>${p[7]?`<span class="op">${where}</span>`:'<span class="op soon">Repo link coming soon</span>'}`;
+ c.innerHTML=`<div class="cw"><div class="cover p${i%4}" style="background-color:${p[3]};color:${p[4]}"><span class="no">${n} / ${N}${p[8]?` · ${esc(p[8])}`:''}</span><h3 class="big">${esc(a)}${b?`<i>${esc(b)}</i>`:''}</h3></div>${link}<button class="ring" type="button" aria-label="Ring me: ${esc(p[0])}">Ring me</button></div><h4>${esc(p[0])}</h4><p class="cat">${esc(p[2])}</p><p class="ds">${esc(p[5])}</p>${p[7]?`<span class="op">${where}</span>`:'<span class="op soon">Repo link coming soon</span>'}`;
  grid.appendChild(c);
  const cv=$('.cover',c),bg=$('.big',c);
  if(!RM&&FINE){c.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(y>1)return;cv.style.transform=`perspective(800px) rotateX(${(.5-y)*12}deg) rotateY(${(x-.5)*12}deg)`;cv.style.setProperty('--gx',x*100+'%');cv.style.setProperty('--gy',y*100+'%');bg.style.setProperty('--tx',(x-.5)*8+'px');bg.style.setProperty('--ty',(y-.5)*6+'px')});c.addEventListener('pointerleave',()=>{cv.style.transform='';bg.style.setProperty('--tx','0px');bg.style.setProperty('--ty','0px')})}
